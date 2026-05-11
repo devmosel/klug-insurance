@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ── Brand & Brutalist Design Tokens ──────────────────────────────── */
+:root {
+  --background: #F8FAFC;
+  --foreground: #0D0D0D;
+  --primary: #1B3A6B;
+  --accent: #F5A623;
+  --black: #0D0D0D;
+  --white: #FFFFFF;
+
+  /* Hard offset shadows — the core brutalist motif */
+  --shadow-brutal-sm: 3px 3px 0px var(--black);
+  --shadow-brutal:    5px 5px 0px var(--black);
+  --shadow-brutal-lg: 8px 8px 0px var(--black);
+  --shadow-brutal-gold: 5px 5px 0px var(--accent);
+  --shadow-brutal-navy: 5px 5px 0px var(--primary);
+
+  /* Border */
+  --border-brutal: 2px solid var(--black);
+  --border-brutal-thick: 3px solid var(--black);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+body {
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Brutalist utility classes ────────────────────────────────────── */
+
+/* Hard offset card — the signature brutalims card */
+.card-brutal {
+  border: var(--border-brutal);
+  box-shadow: var(--shadow-brutal);
+  transition: box-shadow 80ms ease, transform 80ms ease;
+}
+.card-brutal:hover {
+  box-shadow: var(--shadow-brutal-sm);
+  transform: translate(2px, 2px);
+}
+.card-brutal-lg {
+  border: var(--border-brutal-thick);
+  box-shadow: var(--shadow-brutal-lg);
+  transition: box-shadow 80ms ease, transform 80ms ease;
+}
+.card-brutal-lg:hover {
+  box-shadow: var(--shadow-brutal-sm);
+  transform: translate(3px, 3px);
+}
+
+/* Gold variant */
+.card-brutal-gold {
+  border: var(--border-brutal);
+  box-shadow: var(--shadow-brutal-gold);
+  transition: box-shadow 80ms ease, transform 80ms ease;
+}
+.card-brutal-gold:hover {
+  box-shadow: 3px 3px 0px var(--accent);
+  transform: translate(2px, 2px);
+}
+
+/* Button brutal */
+.btn-brutal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: var(--border-brutal);
+  box-shadow: var(--shadow-brutal);
+  transition: box-shadow 80ms ease, transform 80ms ease;
+  cursor: pointer;
+  padding: 0.75rem 1.5rem;
+}
+.btn-brutal:hover {
+  box-shadow: var(--shadow-brutal-sm);
+  transform: translate(2px, 2px);
+}
+.btn-brutal:active {
+  box-shadow: 1px 1px 0px var(--black);
+  transform: translate(4px, 4px);
+}
+
+/* Section label chip */
+.label-brutal {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 2px solid currentColor;
+  padding: 0.2rem 0.6rem;
+}
+
+/* Thick divider bar */
+.divider-brutal {
+  height: 4px;
+  background: var(--black);
+  width: 100%;
+}
+.divider-brutal-gold {
+  height: 4px;
+  background: var(--accent);
+}
+
+/* Section heading with left accent bar */
+.heading-brutal {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* ── Blog prose styles ────────────────────────────────────────────── */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  color: #1B3A6B;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-top: 1.75em;
+  margin-bottom: 0.75em;
+}
+.prose h2 { font-size: 1.6rem; border-left: 4px solid #F5A623; padding-left: 0.75rem; }
+.prose h3 { font-size: 1.3rem; }
+.prose h4 { font-size: 1.1rem; }
+
+.prose p {
+  color: #374151;
+  line-height: 1.8;
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+
+.prose strong {
+  color: #1B3A6B;
+  font-weight: 800;
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose a {
+  color: #F5A623;
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 2px solid #F5A623;
+}
+.prose a:hover {
+  background: #F5A623;
+  color: #fff;
+}
+
+.prose ul {
+  list-style-type: disc;
+  padding-left: 1.75em;
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+.prose ol {
+  list-style-type: decimal;
+  padding-left: 1.75em;
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+.prose li {
+  color: #374151;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  line-height: 1.7;
+}
+
+.prose blockquote {
+  border-left: 6px solid #F5A623;
+  padding: 1rem 1.25em;
+  margin: 1.75em 0;
+  font-style: italic;
+  font-weight: 700;
+  color: #1B3A6B;
+  background: #fffbf0;
+}
+
+.prose hr {
+  border: none;
+  border-top: 3px solid #0D0D0D;
+  margin: 2.5em 0;
+}
+
+.prose code {
+  background: #0D0D0D;
+  color: #F5A623;
+  padding: 0.2em 0.5em;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
+.prose pre {
+  background: #0D0D0D;
+  color: #E2E8F0;
+  padding: 1.5em;
+  border: 2px solid #0D0D0D;
+  box-shadow: 5px 5px 0px #F5A623;
+  overflow-x: auto;
+  margin: 1.75em 0;
+}
+.prose pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: 0.875em;
+}
